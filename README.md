@@ -379,12 +379,27 @@ Verify with: `hx --health concerto`
 
 ### Emacs (tree-sitter)
 
-```elisp
-(add-to-list 'treesit-language-source-alist
-  '(concerto "https://github.com/accordproject/concerto-tree-sitter"))
+`concerto-ts-mode` (Emacs 29.1+, built-in tree-sitter) provides syntax highlighting, Imenu, indentation, defun navigation and `//` / `/* */` comment handling for `.cto` files.
 
-;; Install with: M-x treesit-install-language-grammar RET concerto RET
-```
+1. Install the grammar:
+
+   ```elisp
+   (add-to-list 'treesit-language-source-alist
+     '(concerto "https://github.com/accordproject/concerto-tree-sitter"))
+
+   ;; Install with: M-x treesit-install-language-grammar RET concerto RET
+   ```
+
+2. Load the mode from `editor/emacs/concerto-ts-mode.el`:
+
+   ```elisp
+   (add-to-list 'load-path "/path/to/concerto-tree-sitter/editor/emacs")
+   (require 'concerto-ts-mode)
+   ```
+
+   `.cto` files then open in `concerto-ts-mode` automatically. The indentation width is set by `concerto-ts-mode-indent-offset` (default 2).
+
+> **Note:** Emacs 29 and 30 load grammars built with tree-sitter ABI 14 or lower, while recent `tree-sitter` CLI versions generate ABI 15 by default. If you see a language version error, rebuild the grammar with `tree-sitter generate --abi 14`. On Windows, make sure the compiler produces a 64-bit DLL matching your Emacs build.
 
 ## Development
 
